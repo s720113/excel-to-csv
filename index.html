@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Excel 轉 CSV 智慧排版工具 0920v4</title>
+    <title>Excel 轉 CSV 智慧排版工具 1209v1</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -98,12 +98,12 @@
 </head>
 <body>
 <div class="container">
-    <h1>📝 Excel 轉 CSV 智慧排版工具 0920v4</h1>
+    <h1>📝 Excel 轉 CSV 智慧排版工具 1209v1</h1>
     <div class="subtitle">
-        1. 💡 <b>[字數與標點過濾機制] 自動過濾長句子、驚嘆號標語及【】符號，徹底解決 Y.G 嚴選與字號誤抓問題！</b><br>
-        2. 💡 <b>[食品字號防誤抓] 排除「食品業者登錄字號 E-183...」等英數編號，保護款式不被干擾！</b><br>
-        3. <b>[單位擴充] 支援（組/包/罐/瓶/盒/支/袋/個/雙/對/片/桶/盞/件/條/顆/粒/根/台/把/捲/卷/本/張/隻/箱）！</b><br>
-        4. <b>[一鍵雙下載] 放入 Excel 後，自動同時下載「跟團中.csv」和前後保留空白的「跟團中_純貼文版.txt」！</b>
+1. 💡 <b>[字數與標點過濾機制] 自動過濾長句子、驚嘆號標語及【】符號，徹底解決 Y.G 嚴選與字號誤抓問題！</b><br>
+2. 💡 <b>[食品字號防誤抓] 排除「食品業者登錄字號 E-183...」等英數編號，保護款式不被干擾！</b><br>
+3. <b>[單位擴充] 支援（組/包/罐/瓶/盒/支/袋/個/雙/對/片/桶/盞/件/條/顆/粒/根/台/把/捲/卷/本/張/隻/箱）！</b><br>
+4. <b>[一鍵雙下載] 放入 Excel 後，自動同時下載「跟團中.csv」和前後保留空白的「跟團中_純貼文版.txt」！</b>
     </div>
     <div class="upload-card" id="drop-zone" onclick="document.getElementById('file-input').click()">
         <span class="upload-icon">📊</span>
@@ -306,10 +306,10 @@
                     cleanBodyText = cleanBodyText.replace(/梅姐(?:嚴選|推薦)?[\s:：]*/g, "");
                     cleanBodyText = cleanBodyText.replace(/\d+[-－—~～]\d+\s*天到貨[。.]?/g, "");
 
-                    // 🌟 萬用藥商整行自動覆蓋（保留前綴符號如 ✨，不誤傷【製造商】欄位）
-                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商許可執照】?[:：].*/g, "$1藥商許可執照：南市醫器販字第MD62032486號");
-                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商(?:公司)?名稱】?[:：].*/g, "$1藥商公司名稱：鑫宏商行");
-                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商地址】?[:：].*/g, "$1藥商地址：臺南市永康區國光六街2號1樓");
+                    // 🌟 萬用藥商整行自動覆蓋（有冒號或無冒號皆可自動替換）
+                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商許可執照】?[:：]?.*/g, "$1藥商許可執照：南市醫器販字第MD62032486號");
+                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商(?:公司)?名稱】?[:：]?.*/g, "$1藥商公司名稱：鑫宏商行");
+                    cleanBodyText = cleanBodyText.replace(/([^\n]*?)【?藥商地址】?[:：]?.*/g, "$1藥商地址：臺南市永康區國光六街2號1樓");
 
                     cleanBodyText = cleanBodyText.replace(/⭐️\s*商品顏色[、，]?尺寸及包裝可能因批次略有差異[^\n]*/g, "");
                     cleanBodyText = cleanBodyText.replace(/⭐️\s*購買前請確認尺寸[、，]?規格及適用對象[，,]?配戴鬆緊[^\n]*/g, "");
